@@ -20,3 +20,12 @@ const startServer = async () => {
 };
 
 startServer();
+process.on("SIGINT", () => {
+  console.log("\n🛑 Server shutting down...");
+  process.exit(0);
+});
+
+process.on("SIGTERM", () => {
+  console.log("\n🛑 Server terminated...");
+  process.exit(0);
+});
