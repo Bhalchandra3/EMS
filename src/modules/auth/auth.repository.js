@@ -4,7 +4,11 @@ console.log("AUTH REPOSITORY LOADED");
 import User from "../users/user.model.js";
 
 export const findUserByEmail = async (email) => {
-  return User.findOne({ email }).select("+password");
+  return User.findOne({ email }).select("+password +refreshToken");
+};
+
+export const findUserById = async (userId) => {
+  return User.findById(userId).select("-password -refreshToken");
 };
 
 export const createUser = async (userData) => {
@@ -16,6 +20,30 @@ export const updateLastLogin = async (userId) => {
     userId,
     {
       lastLoginAt: new Date(),
+    },
+    {
+      new: true,
+    },
+  );
+};
+
+export const saveRefreshToken = async (userId, refreshToken) => {
+  return User.findByIdAndUpdate(
+    userId,
+    {
+      refreshToken,
+    },
+    {
+      new: true,
+    },
+  );
+};
+
+export const clearRefreshToken = async (userId) => {
+  return User.findByIdAndUpdate(
+    userId,
+    {
+      refreshToken: null,
     },
     {
       new: true,
