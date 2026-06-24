@@ -1,7 +1,9 @@
+// C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\app.js
 import express from "express";
 import cors from "cors";
 
 import healthRoutes from "./routes/health.routes.js";
+import authRoutes from "./modules/auth/auth.routes.js";
 
 import { notFoundHandler } from "./middleware/not-found.middleware.js";
 import { globalErrorHandler } from "./middleware/error.middleware.js";
@@ -15,6 +17,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
 
 app.use(notFoundHandler);
 
