@@ -14,4 +14,5 @@ const STATUS_CODES = {
   INTERNAL_SERVER_ERROR: 500,
 };
 
+export { STATUS_CODES };
 export default STATUS_CODES;

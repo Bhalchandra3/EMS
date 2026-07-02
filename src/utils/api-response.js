@@ -1,11 +1,6 @@
 // C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\utils\api-response.js
 
-export const successResponse = (
-  res,
-  message,
-  data = null,
-  statusCode = 200,
-) => {
+const successResponse = (res, message, data = null, statusCode = 200) => {
   return res.status(statusCode).json({
     success: true,
     message,
@@ -13,9 +8,17 @@ export const successResponse = (
   });
 };
 
-export const errorResponse = (res, message, statusCode = 500) => {
+const errorResponse = (res, message, statusCode = 500) => {
   return res.status(statusCode).json({
     success: false,
     message,
   });
 };
+
+const ApiResponse = {
+  successResponse,
+  errorResponse,
+};
+
+export { successResponse, errorResponse, ApiResponse };
+export default ApiResponse;

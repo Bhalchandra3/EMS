@@ -1,19 +1,19 @@
-// C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\validators\auth.validator.js
+import { body } from "express-validator";
 
-import Joi from "joi";
+export const registerValidator = [
+  body("firstName").trim().notEmpty().withMessage("First name is required."),
 
-export const registerSchema = Joi.object({
-  firstName: Joi.string().trim().required(),
+  body("lastName").trim().notEmpty().withMessage("Last name is required."),
 
-  lastName: Joi.string().trim().required(),
+  body("email").trim().isEmail().withMessage("Valid email is required."),
 
-  email: Joi.string().email().required(),
+  body("password")
+    .isLength({ min: 8 })
+    .withMessage("Password must be at least 8 characters long."),
+];
 
-  password: Joi.string().min(8).required(),
-});
+export const loginValidator = [
+  body("email").trim().isEmail().withMessage("Valid email is required."),
 
-export const loginSchema = Joi.object({
-  email: Joi.string().email().required(),
-
-  password: Joi.string().required(),
-});
+  body("password").notEmpty().withMessage("Password is required."),
+];

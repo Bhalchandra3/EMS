@@ -12,17 +12,17 @@ import {
 import validationMiddleware from "../../middleware/validation.middleware.js";
 
 import {
-  registerSchema,
-  loginSchema,
+  registerValidator,
+  loginValidator,
 } from "../../validators/auth.validator.js";
 
 import authMiddleware from "../../middleware/auth.middleware.js";
 
 const router = express.Router();
 
-router.post("/register", validationMiddleware(registerSchema), register);
+router.post("/register", registerValidator, validationMiddleware, register);
 
-router.post("/login", validationMiddleware(loginSchema), login);
+router.post("/login", loginValidator, validationMiddleware, login);
 
 router.post("/refresh", refreshToken);
 

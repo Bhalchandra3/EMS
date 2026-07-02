@@ -1,22 +1,25 @@
 // C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\middleware\validation.middleware.js
+import { validationResult } from "express-validator";
+import ApiResponse from "../utils/api-response.js";
+import { STATUS_CODES } from "../constants/status.constants.js";
+import { MESSAGES } from "../constants/messages.constants.js";
 
-const validationMiddleware = (schema) => {
-  return (req, res, next) => {
-    const { error } = schema.validate(req.body, {
-      abortEarly: false,
-      stripUnknown: true,
-    });
+const validationMiddleware = (req, res, next) => {
+  const errors = validationResult(req);
 
-    if (error) {
-      return res.status(400).json({
-        success: false,
-        message: "Validation Failed",
-        errors: error.details.map((detail) => detail.message),
-      });
-    }
+  if (!errors.isEmpty()) {
+    return ApiResponse.errorResponse(
+      res,
+      MESSAGES.VALIDATION_FAILED,
+      errors.array().map((error) => ({
+        field: error.path,
+        message: error.msg,
+      })),
+      STATUS_CODES.BAD_REQUEST,
+    );
+  }
 
-    next();
-  };
+  next();
 };
 
 export default validationMiddleware;
