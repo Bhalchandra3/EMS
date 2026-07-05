@@ -1,3 +1,4 @@
+// C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\modules\roles\role.controller.js
 import roleService from "./role.service.js";
 import asyncHandler from "../../utils/async-handler.js";
 import ApiResponse from "../../utils/api-response.js";
@@ -5,9 +6,8 @@ import { STATUS_CODES } from "../../constants/status.constants.js";
 import { MESSAGES } from "../../constants/messages.constants.js";
 
 const createRole = asyncHandler(async (req, res) => {
-  console.log("Controller Started");
   const role = await roleService.createRole(req.body);
-  console.log("Controller Finished");
+
   return ApiResponse.successResponse(
     res,
     MESSAGES.ROLE_CREATED,
@@ -17,12 +17,19 @@ const createRole = asyncHandler(async (req, res) => {
 });
 
 const getAllRoles = asyncHandler(async (req, res) => {
-  const roles = await roleService.getAllRoles();
+  const { page, limit, search, isActive } = req.query;
+
+  const result = await roleService.getAllRoles({
+    page: page ? Number(page) : undefined,
+    limit: limit ? Number(limit) : undefined,
+    search,
+    isActive: isActive !== undefined ? isActive === "true" : undefined,
+  });
 
   return ApiResponse.successResponse(
     res,
     MESSAGES.ROLES_FETCHED,
-    roles,
+    result,
     STATUS_CODES.OK,
   );
 });
@@ -60,10 +67,40 @@ const deleteRole = asyncHandler(async (req, res) => {
   );
 });
 
+const assignPermission = asyncHandler(async (req, res) => {
+  const role = await roleService.assignPermission(
+    req.params.id,
+    req.body.permissionId,
+  );
+
+  return ApiResponse.successResponse(
+    res,
+    MESSAGES.ROLE_PERMISSION_ASSIGNED,
+    role,
+    STATUS_CODES.OK,
+  );
+});
+
+const revokePermission = asyncHandler(async (req, res) => {
+  const role = await roleService.revokePermission(
+    req.params.id,
+    req.body.permissionId,
+  );
+
+  return ApiResponse.successResponse(
+    res,
+    MESSAGES.ROLE_PERMISSION_REVOKED,
+    role,
+    STATUS_CODES.OK,
+  );
+});
+
 export default {
   createRole,
   getAllRoles,
   getRoleById,
   updateRole,
   deleteRole,
+  assignPermission,
+  revokePermission,
 };

@@ -6,6 +6,8 @@ export const connectDatabase = async () => {
     await mongoose.connect(env.mongoUri);
 
     console.log("=================================");
+    console.log("Connecting to:", env.mongoUri);
+    console.log("=================================");
     console.log("✅ MongoDB Connected");
     console.log(`📦 Database: ${mongoose.connection.name}`);
     console.log("=================================");

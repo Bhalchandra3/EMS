@@ -8,7 +8,14 @@ export const findUserByEmail = async (email) => {
 };
 
 export const findUserById = async (userId) => {
-  return User.findById(userId).select("-password -refreshToken");
+  return User.findById(userId)
+    .select("-password -refreshToken")
+    .populate({
+      path: "role",
+      populate: {
+        path: "permissions",
+      },
+    });
 };
 
 export const createUser = async (userData) => {

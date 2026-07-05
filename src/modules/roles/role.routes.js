@@ -1,7 +1,10 @@
+// C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\modules\roles\role.routes.js
 import { Router } from "express";
 
 import roleController from "./role.controller.js";
 import validationMiddleware from "../../middleware/validation.middleware.js";
+import authMiddleware from "../../middleware/auth.middleware.js";
+import requirePermission from "../../middleware/rbac.middleware.js";
 import {
   createRoleValidator,
   updateRoleValidator,
@@ -11,10 +14,6 @@ const router = Router();
 
 router.post(
   "/",
-  (req, res, next) => {
-    console.log("✅ Route Hit");
-    next();
-  },
   createRoleValidator,
   validationMiddleware,
   roleController.createRole,
@@ -32,5 +31,19 @@ router.put(
 );
 
 router.delete("/:id", roleController.deleteRole);
+
+router.put(
+  "/:id/assign-permission",
+  authMiddleware,
+  requirePermission("role:update"),
+  roleController.assignPermission,
+);
+
+router.put(
+  "/:id/revoke-permission",
+  authMiddleware,
+  requirePermission("role:update"),
+  roleController.revokePermission,
+);
 
 export default router;

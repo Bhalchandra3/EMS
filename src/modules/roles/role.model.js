@@ -1,3 +1,4 @@
+// C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\modules\roles\role.model.js
 import mongoose from "mongoose";
 
 const roleSchema = new mongoose.Schema(

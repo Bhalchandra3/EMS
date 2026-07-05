@@ -19,7 +19,7 @@ const authMiddleware = (req, res, next) => {
 
   try {
     const decoded = verifyAccessToken(token);
-
+    console.log("decoded Token: ", decoded);
     req.user = decoded;
 
     next();
