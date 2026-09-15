@@ -1,3 +1,5 @@
+// Backend/src/utils/password.util.js
+
 import bcrypt from "bcrypt";
 
 export const hashPassword = async (password) => {

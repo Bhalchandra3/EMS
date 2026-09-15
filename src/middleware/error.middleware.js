@@ -1,4 +1,4 @@
-// C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\middleware\error.middleware.js
+// Backend\src\middleware\error.middleware.js
 
 export const globalErrorHandler = (err, req, res, next) => {
   console.error(err);

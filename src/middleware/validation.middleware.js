@@ -1,4 +1,4 @@
-// C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\middleware\validation.middleware.js
+// Backend\src\middleware\validation.middleware.js
 import { validationResult } from "express-validator";
 import ApiResponse from "../utils/api-response.js";
 import { STATUS_CODES } from "../constants/status.constants.js";

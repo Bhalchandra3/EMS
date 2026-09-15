@@ -1,4 +1,4 @@
-// C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\config\env.js
+// src\config\env.js
 
 import dotenv from "dotenv";
 

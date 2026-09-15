@@ -1,4 +1,4 @@
-// C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\middleware\rbac.middleware.js
+// Backend\src\middleware\rbac.middleware.js
 import AppError from "../utils/app-error.js";
 import { STATUS_CODES } from "../constants/status.constants.js";
 import { MESSAGES } from "../constants/messages.constants.js";

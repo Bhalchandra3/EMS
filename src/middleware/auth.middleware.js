@@ -1,4 +1,4 @@
-// C:\Users\Ankur\OneDrive\Desktop\Projects\Ankur_angularProjects\EMS\Backend\src\middleware\auth.middleware.js
+// Backend\src\middleware\auth.middleware.js
 
 import AppError from "../utils/app-error.js";
 
